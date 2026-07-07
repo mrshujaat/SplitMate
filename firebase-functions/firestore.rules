@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Signed-in (anonymous auth) users only. The group id is the private
+    // Drive file id, which only real members know.
+    match /groups/{gid}/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
